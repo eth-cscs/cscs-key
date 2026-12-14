@@ -15,12 +15,10 @@ comfy-table = "7.2.2"
 dialoguer = "0.12.0"
 directories = "6.0.0"
 dirs = "6.0.0"
-duration-str = "0.21.0"
 env_logger = "0.11.8"
 figment = { version = "0.10.19", features = ["toml"] }
 humantime = "2.3.0"
 log = "0.4.27"
-oauth2 = "5.0.0"
 openidconnect = { version = "4.0.1", features = ["reqwest-blocking"] }
 os_info = "3.14.0"
 qrcode = "0.14.1"
@@ -29,7 +27,6 @@ secrecy = { version = "0.10.3", features = ["serde"] }
 serde = { version = "1.0.219", features = ["derive"] }
 serde_json = "1.0.149"
 ssh-key = { version = "0.6", features = ["std"] }
-toml = "1.1.2"
 url = "2.5.8"
 webbrowser = "1.0.6"
 
