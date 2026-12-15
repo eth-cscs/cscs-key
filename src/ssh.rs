@@ -3,7 +3,6 @@ use chrono::{DateTime, Duration, Local, Utc};
 use chrono_humanize::HumanTime;
 use clap::{Args, Subcommand, ValueEnum};
 use comfy_table::Table;
-use comfy_table::modifiers::{UTF8_ROUND_CORNERS, UTF8_SOLID_INNER_BORDERS};
 use comfy_table::presets::{NOTHING, UTF8_FULL};
 use humantime::format_duration;
 #[cfg(unix)]
@@ -558,11 +557,9 @@ fn list_keys(config: &Config, args: &ListArgs) -> anyhow::Result<()> {
 
     let mut table = Table::new();
     if table.is_tty() {
-        table.load_preset(UTF8_FULL);
-        table.apply_modifier(UTF8_ROUND_CORNERS);
-        table.apply_modifier(UTF8_SOLID_INNER_BORDERS);
+        table.load_style(UTF8_FULL.with_rounded_corners().with_solid_inner_borders());
     } else {
-        table.load_preset(NOTHING);
+        table.load_style(NOTHING);
     }
     table.set_header(vec!["Serial Number", "Valid", "Expiration", "Expire Time"]);
     for key in ssh_keys {
