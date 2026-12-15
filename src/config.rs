@@ -160,7 +160,7 @@ pub struct ConfigCliOverride {
 impl Default for RawConfig {
     fn default() -> Self {
         Self {
-            key_path: dirs::home_dir()
+            key_path: std::env::home_dir()
                 .expect("Could not determine home directory")
                 .join(".ssh")
                 .join("cscs-key"),
