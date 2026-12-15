@@ -14,6 +14,11 @@ ignore = [
     # cscs-key holds no RSA private key and exposes no timing oracle (local CLI, not a network service).
     # No upstream fix is available yet; revisit when the `rsa` crate ships a constant-time release.
     "RUSTSEC-2023-0071",
+    # RUSTSEC-2026-0542: `humantime` is unmaintained. Informational only, no vulnerability.
+    "RUSTSEC-2026-0542",
+    # RUSTSEC-2026-0543: `chrono` is unmaintained. Informational only, no vulnerability.
+    # Also pulled in via `openidconnect` and `oauth2`, so dropping our direct use would not remove it.
+    "RUSTSEC-2026-0543",
 ]
 
 [licenses]
